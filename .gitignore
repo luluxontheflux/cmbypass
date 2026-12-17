@@ -1,0 +1,27 @@
+# Build output
+out/
+dist/
+build/
+
+# Signing keys (never commit release keys)
+*.keystore
+*.jks
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# Environment
+.env
+.env.local
