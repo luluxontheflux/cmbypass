@@ -40,14 +40,15 @@ the following combination (Play Integrity **3/3** and Play Store device
 | [Vector](https://github.com/JingMatrix/Vector) | v2.2 (3080) | Xposed/LSPosed framework that loads CMBypass |
 | [Meow Zygisk (ReZygisk)](https://github.com/PerformanC/ReZygisk) | v4 | Zygisk implementation required by the Zygisk modules below |
 | [Zygisk Assistant](https://github.com/snake-4/Zygisk-Assistant) | v2.1.4 | Hides root and Zygisk artifacts from apps |
-| [Shamiko](https://github.com/LSPosed/LSPosed.github.io/releases) | v1.2.5 | Hides root and modifies mount namespace for scoped apps |
 | [Tricky Store (OSS)](https://github.com/beakthoven/TrickyStoreOSS) | v3.1.0 | Key attestation / bootloader state spoofing |
 | [Integrity Box](https://github.com/MeowDump/Integrity-Box) | v53 (aggressive mode) | Play Integrity Fix profile, device certification and related spoofing |
 | [HMA-OSS](https://github.com/frknkrc44/HMA-OSS) | oss-179 | Hides the app list and root-related packages from target apps |
 
 Equivalent modules may work (for example Zygisk Next instead of Meow Zygisk,
 or another Play Integrity Fix fork if you are not using Integrity Box), but
-this exact stack is what was tested. Keep the modules updated and make sure
+this exact stack is what was tested. Shamiko is an alternative to Zygisk
+Assistant; it was installed but disabled during testing, so do not run both
+root-hiding modules at once. Keep the modules updated and make sure
 root-hiding/denylist settings match your setup before blaming CMBypass.
 
 ## Installation
