@@ -21,13 +21,34 @@ CMBypass hooks two methods in the app process only:
 Nothing is hidden globally: Play Integrity and other apps still see the
 device as-is. No app data is modified or cleared.
 
-## Requirements
+## Prerequisites
 
 - Android 8.0+ (API 26+)
 - Root with **Vector** (LSPosed fork) or LSPosed
 - Crédit Mutuel app `V13.30.1.03629` (other versions may use different
   obfuscated class names and require updating the hooks)
 - No Frida server or other instrumentation tool running
+
+CMBypass only neutralises the app's own DexGuard root check. It does **not**
+hide root globally, so Play Integrity and the device certification check still
+need a working root-hiding stack. The module was validated on a device running
+the following combination (Play Integrity **3/3** and Play Store device
+**certified**):
+
+| Module | Tested version | Role |
+|---|---|---|
+| [Vector](https://github.com/JingMatrix/Vector) | v2.2 (3080) | Xposed/LSPosed framework that loads CMBypass |
+| [Meow Zygisk (ReZygisk)](https://github.com/PerformanC/ReZygisk) | v4 | Zygisk implementation required by the Zygisk modules below |
+| [Zygisk Assistant](https://github.com/snake-4/Zygisk-Assistant) | v2.1.4 | Hides root and Zygisk artifacts from apps |
+| [Shamiko](https://github.com/LSPosed/LSPosed.github.io/releases) | v1.2.5 | Hides root and modifies mount namespace for scoped apps |
+| [Tricky Store (OSS)](https://github.com/beakthoven/TrickyStoreOSS) | v3.1.0 | Key attestation / bootloader state spoofing |
+| [Integrity Box](https://github.com/MeowDump/Integrity-Box) | v53 (aggressive mode) | Play Integrity Fix profile, device certification and related spoofing |
+| [HMA-OSS](https://github.com/frknkrc44/HMA-OSS) | oss-179 | Hides the app list and root-related packages from target apps |
+
+Equivalent modules may work (for example Zygisk Next instead of Meow Zygisk,
+or another Play Integrity Fix fork if you are not using Integrity Box), but
+this exact stack is what was tested. Keep the modules updated and make sure
+root-hiding/denylist settings match your setup before blaming CMBypass.
 
 ## Installation
 
